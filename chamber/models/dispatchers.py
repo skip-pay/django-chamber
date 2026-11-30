@@ -13,7 +13,8 @@ class BaseDispatcher:
 
     def __init__(self, handler, signal=None):
         self.handler = handler
-        assert callable(handler), 'Handler must be callable, {}: {}'.format(self, handler)
+        assert callable(handler) and not isinstance(handler, type), \
+            'Handler must be a callable that is not a class, {}: {}'.format(self, handler)
         self._connected = defaultdict(list)
         self._signal = signal if signal is not None else self.signal
 

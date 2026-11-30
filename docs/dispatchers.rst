@@ -90,8 +90,8 @@ Model Handlers
 ==============
 
 The handler of a dispatcher can be any callable accepting ``instance`` and keyword
-arguments (a function, a bound method, ...). For more complex situations instance
-of ``chamber.models.handlers.BaseHandler`` can be used instead of function.
+arguments (a function, a bound method, ...), but not a class. For more complex situations
+instance of ``chamber.models.handlers.BaseHandler`` can be used instead of function.
 
 .. code:: python
 

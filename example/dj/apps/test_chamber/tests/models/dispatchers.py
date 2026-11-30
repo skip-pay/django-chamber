@@ -101,3 +101,12 @@ class DispatchersTestCase(TransactionTestCase):
     def test_dispatcher_should_reject_non_callable_handler(self):
         with self.assertRaises(AssertionError):
             CreatedDispatcher('not callable')
+
+    def test_dispatcher_should_reject_handler_class(self):
+        class TestHandler(BaseHandler):
+
+            def handle(self, instance, **kwargs):
+                pass
+
+        with self.assertRaises(AssertionError):
+            CreatedDispatcher(TestHandler)
