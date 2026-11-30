@@ -4,7 +4,8 @@ from django.core.exceptions import ImproperlyConfigured
 from django.test import TransactionTestCase
 from django.db import transaction
 
-from chamber.models.dispatchers import BaseDispatcher, StateDispatcher
+from chamber.models.dispatchers import BaseDispatcher, CreatedDispatcher, StateDispatcher
+from chamber.models.handlers import BaseHandler
 from chamber.shortcuts import change_and_save
 
 from germanium.tools import assert_equal  # pylint: disable=E0401
@@ -70,3 +71,33 @@ class DispatchersTestCase(TransactionTestCase):
             assert_equal(TestOnDispatchModel.objects.count(), 0)
         assert_equal(TestOnDispatchModel.objects.count(), 1)
 
+    def test_dispatcher_should_accept_any_callable_handler(self):
+        class CallableHandler:
+
+            def __call__(self, instance, **kwargs):
+                pass
+
+        class DispatcherWithMethodHandler(CreatedDispatcher):
+
+            def __init__(self):
+                super().__init__(handler=self.handle)
+
+            def handle(self, instance, **kwargs):
+                pass
+
+        class TestHandler(BaseHandler):
+
+            def handle(self, instance, **kwargs):
+                pass
+
+        def function_handler(instance, **kwargs):
+            pass
+
+        for handler in (function_handler, TestHandler(), CallableHandler(), print):
+            assert_equal(CreatedDispatcher(handler).handler, handler)
+        dispatcher = DispatcherWithMethodHandler()
+        assert_equal(dispatcher.handler, dispatcher.handle)
+
+    def test_dispatcher_should_reject_non_callable_handler(self):
+        with self.assertRaises(AssertionError):
+            CreatedDispatcher('not callable')

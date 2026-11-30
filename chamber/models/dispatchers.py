@@ -1,10 +1,6 @@
-import types
-
 from collections import defaultdict
 
 from django.core.exceptions import ImproperlyConfigured
-
-from .handlers import BaseHandler
 
 
 class BaseDispatcher:
@@ -17,10 +13,7 @@ class BaseDispatcher:
 
     def __init__(self, handler, signal=None):
         self.handler = handler
-        assert (isinstance(handler, types.FunctionType)
-                or isinstance(handler, BaseHandler)), 'Handler must be function or instance of ' \
-                                                      'chamber.models.handlers.BaseHandler, {}: {}'.format(self,
-                                                                                                           handler)
+        assert callable(handler), 'Handler must be callable, {}: {}'.format(self, handler)
         self._connected = defaultdict(list)
         self._signal = signal if signal is not None else self.signal
 
