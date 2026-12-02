@@ -89,8 +89,9 @@ be dispatched during the ``_pre_save`` method when the state changes to
 Model Handlers
 ==============
 
-Dispatchers can be used with function but for more complex situations instance
-of ``chamber.models.handlers.BaseHandler`` can be used instead of function.
+The handler of a dispatcher can be any callable accepting ``instance`` and keyword
+arguments (a function, a bound method, ...), but not a class. For more complex situations
+instance of ``chamber.models.handlers.BaseHandler`` can be used instead of function.
 
 .. code:: python
 
